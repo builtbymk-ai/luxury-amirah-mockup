@@ -163,7 +163,7 @@
 
   <form id="order" onsubmit="event.preventDefault(); document.getElementById('thanks').hidden = false;">
     <h2>Place your order</h2>
-    <p class="hint">Choose a style (prices as listed in our posts) - the total and 50% deposit update below. On the live site you check out and pay online first; your order is recorded and confirmed only once payment clears. Need help choosing a colour or size? Message us on WhatsApp any time.</p>
+    <p class="hint">Choose a style (prices as listed in our posts) - the total updates below and is paid in full online. On the live site you check out and pay online first; your order is recorded and confirmed only once payment clears. Need help choosing a colour or size? Message us on WhatsApp any time.</p>
 
     <div class="row">
       <div class="field">
@@ -239,29 +239,20 @@
       </div>
     </div>
 
-    <div class="field">
-      <label for="pay">How do you want to pay?</label>
-      <select id="pay">
-        <option>50% deposit online now, balance later</option>
-        <option>Full amount online now</option>
-        <option>Chat with her first about payment</option>
-      </select>
-    </div>
-
-    <div class="totalbox" id="totalbox">Estimated total: <b>22k</b> &nbsp;·&nbsp; 50% deposit to lock in: <b>11k</b></div>
+    <div class="totalbox" id="totalbox">Estimated total: <b>22k</b> &nbsp;·&nbsp; Pay full amount online to lock in your order</div>
 
     <div class="field">
       <label for="details">Delivery address (if delivery), occasion, questions</label>
       <textarea id="details" rows="4" placeholder="Example: Wine colour, big size, delivery to Lekki on Friday - is same-day delivery possible?"></textarea>
     </div>
 
-    <button type="submit">Pay deposit online to lock in my order</button>
+    <button type="submit">Pay online to lock in my order</button>
     <p id="thanks" hidden style="font-family: 'Poppins', Arial, sans-serif; margin-top: 14px;">Concept only: on the live site, payment completes here first - your order is then recorded and confirmed (with a WhatsApp message and order summary). Questions any time? Message her on WhatsApp, no form needed.</p>
   </form>
 
   <section class="steps">
     <div class="step s1"><b>1. Send the form</b>Style, colour, size, pickup/delivery and date arrive in one structured message - no lost chat threads.</div>
-    <div class="step s2"><b>2. Pay online first</b>Check out and pay the deposit (or full amount) online - the order is only recorded and confirmed once payment clears.</div>
+    <div class="step s2"><b>2. Pay online first</b>Check out and pay the full amount online - the order is only recorded and confirmed once payment clears.</div>
     <div class="step s3"><b>3. Confirmed + chat open</b>Order summary lands on WhatsApp with style, colour and balance due. Message any time for help.</div>
     <div class="step s4"><b>4. Nothing gets lost</b>Every order logs to a simple sheet: name, style, colour, size, pickup/delivery, payment status.</div>
   </section>
@@ -305,7 +296,7 @@
     var total = price * qty;
     var box = document.getElementById('totalbox');
     if (total > 0) {
-      box.innerHTML = 'Estimated total: <b>' + fmt(total) + '</b> &nbsp;·&nbsp; 50% deposit to lock in: <b>' + fmt(total / 2) + '</b>';
+      box.innerHTML = 'Estimated total: <b>' + fmt(total) + '</b> &nbsp;·&nbsp; Pay full amount online to lock in your order';
     } else {
       box.innerHTML = 'Estimated total: <b>to confirm in chat</b> - pick a style above or message her on WhatsApp for another style.';
     }

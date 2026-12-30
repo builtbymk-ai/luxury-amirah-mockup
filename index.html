@@ -5,87 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concept mockup - Luxury Amirah order page</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background-color: #2a141d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='%23ffffff' fill-opacity='0.055'%3E%3Ccircle cx='32' cy='22' r='8'/%3E%3Ccircle cx='44' cy='30' r='8'/%3E%3Ccircle cx='40' cy='43' r='8'/%3E%3Ccircle cx='27' cy='43' r='8'/%3E%3Ccircle cx='20' cy='30' r='8'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f2a7c3' fill-opacity='0.14'/%3E%3C/g%3E%3Cg fill='%23f3b8c6' fill-opacity='0.07'%3E%3Ccircle cx='112' cy='98' r='9'/%3E%3Ccircle cx='126' cy='107' r='9'/%3E%3Ccircle cx='121' cy='121' r='9'/%3E%3Ccircle cx='107' cy='121' r='9'/%3E%3Ccircle cx='100' cy='107' r='9'/%3E%3Ccircle cx='114' cy='109' r='4' fill='%23ffffff' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E"); background-size: 150px 150px; color: #f5e9de; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 48px; }
-  .note { background: #fff1e6; border: 1px dashed #c98a5e; border-radius: 12px; padding: 12px 16px; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 22px; color: #3d2b23; }
-  .card, form, .step, .totalbox { color: #3d2b23; }
-  header { text-align: center; padding: 18px 0 8px; }
-  h1 { font-size: 42px; margin: 0 0 6px; font-weight: 500; letter-spacing: .5px; }
-  .sub { font-family: Arial, sans-serif; font-size: 16px; color: #e3c3ae; margin: 0; }
-  .hero { background: linear-gradient(135deg, #f7d9c4, #f3b8c6); color: #3d2b23; border-radius: 20px; padding: 34px 24px; text-align: center; margin: 20px 0; }
-  .hero h2 { font-size: 30px; margin: 0 0 8px; font-weight: 500; }
-  .hero p { font-family: Arial, sans-serif; margin: 0 auto; max-width: 620px; line-height: 1.5; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0; }
-  .card { background: #ffffff; border: 1px solid #eed9cb; border-radius: 16px; padding: 18px; }
-  .card img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 12px; }
-  .card a { color: #a85b3a; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; }
-  .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 500; }
-  .card p { font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5; margin: 0; color: #5c4438; }
-  .price { font-family: Arial, sans-serif; font-weight: bold; margin-top: 10px; }
-  form { background: #ffffff; border: 1px solid #eed9cb; border-radius: 20px; padding: 24px; margin-top: 22px; }
-  form .hint { font-family: Arial, sans-serif; font-size: 14px; color: #7a5a4a; margin: 0 0 18px; line-height: 1.5; }
+  :root {
+    --pink: #ff2e88; --coral: #ff7a45; --sun: #ffb800; --violet: #7c3aed; --teal: #00b39a; --ink: #221133;
+  }
+  body {
+    margin: 0; font-family: 'Poppins', Arial, sans-serif; color: var(--ink);
+    background:
+      radial-gradient(rgba(255,255,255,.35) 2px, transparent 2.6px),
+      linear-gradient(135deg, #ff5fa2 0%, #ff8a5b 34%, #ffb347 62%, #ffd93d 82%, #c084fc 115%);
+    background-size: 26px 26px, cover; background-attachment: fixed;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 52px; }
+  .note { background: #fff3b0; border: 3px solid var(--ink); border-radius: 16px; padding: 12px 16px; font-size: 13.5px; line-height: 1.5; margin-bottom: 22px; box-shadow: 5px 5px 0 var(--ink); }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  h1 { font-family: 'Fredoka', 'Poppins', sans-serif; font-size: 54px; line-height: .95; margin: 6px 0 6px; font-weight: 700; color: #fff; text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 rgba(34,17,51,.25); letter-spacing: .5px; }
+  .sub { font-size: 16px; font-weight: 600; color: #fff; margin: 0; text-shadow: 1px 1px 0 rgba(34,17,51,.35); }
+  .sticker { background: var(--sun); border: 3px solid var(--ink); border-radius: 999px; padding: 10px 18px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 16px; transform: rotate(4deg); box-shadow: 4px 4px 0 var(--ink); margin-top: 14px; }
+  .sticker span { color: var(--pink); }
+  .hero { background: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 30px 26px; margin: 24px 0 8px; box-shadow: 8px 8px 0 var(--ink); }
+  .hero h2 { font-family: 'Fredoka', sans-serif; font-size: 38px; line-height: 1.08; margin: 0 0 10px; font-weight: 700; }
+  .hero h2 .hl { background: linear-gradient(90deg, var(--pink), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 15.5px; line-height: 1.55; margin: 0; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 24px 0; }
+  .card { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 16px; box-shadow: 7px 7px 0 var(--ink); position: relative; }
+  .card.c1 { border-top: 12px solid var(--pink); } .card.c2 { border-top: 12px solid var(--violet); }
+  .card.c3 { border-top: 12px solid var(--teal); } .card.c4 { border-top: 12px solid var(--coral); }
+  .card img { width: 100%; height: 280px; object-fit: cover; border-radius: 14px; border: 2px solid var(--ink); display: block; margin-bottom: 12px; }
+  .card h3 { font-family: 'Fredoka', sans-serif; font-size: 26px; margin: 0 0 6px; font-weight: 700; }
+  .card p { font-size: 14px; line-height: 1.55; margin: 0; color: #46335e; }
+  .pricepill { display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 17px; color: #fff; background: var(--pink); border: 2.5px solid var(--ink); border-radius: 999px; padding: 5px 16px; transform: rotate(-2deg); margin: 10px 0 8px; box-shadow: 3px 3px 0 var(--ink); }
+  .c2 .pricepill { background: var(--violet); transform: rotate(2deg); }
+  .c3 .pricepill { background: var(--teal); transform: rotate(-2deg); }
+  .c4 .pricepill { background: var(--coral); transform: rotate(2deg); }
+  .card a { display: inline-block; color: var(--violet); font-size: 13px; font-weight: 700; }
+  .allcols { font-family: 'Fredoka', sans-serif; text-align: center; font-size: 20px; font-weight: 600; color: #fff; text-shadow: 2px 2px 0 rgba(34,17,51,.35); margin: 4px 0 0; }
+  form { background: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 26px; margin-top: 22px; box-shadow: 8px 8px 0 var(--ink); }
+  form h2 { font-family: 'Fredoka', sans-serif; font-size: 34px; margin: 0 0 6px; font-weight: 700; }
+  form .hint { font-size: 14px; color: #5b4778; margin: 0 0 18px; line-height: 1.55; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label { display: block; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
-  input, select, textarea { width: 100%; padding: 12px; border: 1px solid #d8bda9; border-radius: 10px; font-family: Arial, sans-serif; font-size: 15px; background: #fffdfb; }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+  input, select, textarea { width: 100%; padding: 13px 15px; border: 2.5px solid var(--ink); border-radius: 14px; font-family: 'Poppins', sans-serif; font-size: 15px; background: #fffaf5; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--pink); outline-offset: 1px; background: #fff; }
   .field { margin-bottom: 14px; }
-  button { background: #3d2b23; color: #fff; border: 0; border-radius: 999px; padding: 14px 26px; font-size: 16px; font-family: Arial, sans-serif; cursor: pointer; }
-  .totalbox { background: #fff1e6; border: 1px solid #eed9cb; border-radius: 14px; padding: 14px 18px; font-family: Arial, sans-serif; font-size: 15px; margin-bottom: 14px; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 22px; }
-  .step { background: #fff1e6; border-radius: 14px; padding: 16px; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5; }
-  .step b { display: block; margin-bottom: 4px; }
-  footer { text-align: center; color: #c9a68f; font-family: Arial, sans-serif; font-size: 13px; margin-top: 26px; }
-  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+  button { background: linear-gradient(90deg, var(--pink), var(--coral)); color: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 15px 30px; font-size: 17px; font-family: 'Fredoka', sans-serif; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+  button:hover { transform: translate(-1px,-1px); }
+  .totalbox { background: linear-gradient(90deg, #ffe3f1, #ffe9d6); border: 2.5px dashed var(--pink); border-radius: 16px; padding: 14px 18px; font-size: 15px; margin-bottom: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 24px; }
+  .step { border: 3px solid var(--ink); border-radius: 18px; padding: 16px; font-size: 14px; line-height: 1.5; box-shadow: 5px 5px 0 var(--ink); }
+  .step b { display: block; font-family: 'Fredoka', sans-serif; font-size: 16px; margin-bottom: 4px; }
+  .s1 { background: #ffd6e8; } .s2 { background: #ffe3b3; } .s3 { background: #d9f5ee; } .s4 { background: #e6dcff; }
+  footer { text-align: center; color: #fff; font-size: 13px; font-weight: 600; margin-top: 28px; text-shadow: 1px 1px 0 rgba(34,17,51,.4); }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } h1 { font-size: 40px; } .hero h2 { font-size: 30px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="note"><b>Concept mockup only.</b> Prepared by Mohammed K. Ishaku (Builtbymk) to show Luxury Amirah how a simple order page could work. Not a live store. Photos are taken from your own recent Instagram posts (@amirahahmaerd) and prices are as listed in your captions - please confirm they are current. High-res originals go in on the live build.</div>
 
-  <header>
-    <h1>Luxury Amirah</h1>
-    <p class="sub">Veils - pickup &amp; delivery, order on WhatsApp or here</p>
-  </header>
+  <div class="topbar">
+    <div>
+      <h1>Luxury<br>Amirah</h1>
+      <p class="sub">Veils you will love - pickup &amp; delivery</p>
+    </div>
+    <div class="sticker">New arrivals <span>just landed</span></div>
+  </div>
 
   <section class="hero">
-    <h2>Order your veil in minutes, no back-and-forth in chat</h2>
-    <p>Pick a style and colour, tell us pickup or delivery, pay online up front to lock it in. We confirm on WhatsApp - and chat stays open if you need help.</p>
+    <h2>Find your colour.<br>Lock your veil in <span class="hl">minutes.</span></h2>
+    <p>Pick a style and colour, tell us pickup or delivery, pay online up front to lock it in. We confirm on WhatsApp - and chat stays open if you need help choosing.</p>
   </section>
 
   <section class="grid">
-    <article class="card">
+    <article class="card c1">
       <img src="Mockup-Veil-ElKashka.jpg" alt="EL-KASHKA veils folded in many colours">
       <h3>EL-KASHKA</h3>
-      <p>New design arrival with embroidered lace edge. Available in all colours - pictured in white, black, navy, sky blue, royal blue, teal, gold, yellow, pink, lavender, mauve and wine.</p>
-      <p class="price">Price 23k (from post)</p>
+      <p>New design arrival with embroidered lace edge. Pictured in white, black, navy, sky blue, royal blue, teal, gold, yellow, pink, lavender, mauve and wine.</p>
+      <span class="pricepill">23k</span><br>
       <a href="https://www.instagram.com/p/DhhsRWnDi_1/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
-    <article class="card">
+    <article class="card c2">
       <img src="Mockup-Veil-Metallic.jpg" alt="Metallic veil in silver on a mannequin">
       <h3>Metallic Veil</h3>
-      <p>Shimmering metallic finish with crystal-style detailing, medium size. Available in all colours.</p>
-      <p class="price">Price 22k (from post)</p>
+      <p>Shimmering metallic finish with crystal-style detailing, medium size.</p>
+      <span class="pricepill">22k</span><br>
       <a href="https://www.instagram.com/p/Dhhrz2mjrjs/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
-    <article class="card">
+    <article class="card c3">
       <img src="Mockup-Veil-LuxuryNet.jpg" alt="Luxury net veil in green with floral embroidery on a mannequin">
       <h3>Luxury Net Veil</h3>
-      <p>Big-size net veil with all-over floral embroidery. Available in all colours.</p>
-      <p class="price">Price 35k (from post)</p>
+      <p>Big-size net veil with all-over floral embroidery, pictured in green.</p>
+      <span class="pricepill">35k</span><br>
       <a href="https://www.instagram.com/p/DhhorOmG-0v/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
-    <article class="card">
+    <article class="card c4">
       <img src="Mockup-Veil-MeshNet.jpg" alt="Mesh net veils folded in white, beige, mustard, light blue, orange and black">
       <h3>Mesh Net Veils</h3>
-      <p>Lightweight mesh net with sparkle stripes, medium sizes. Pictured in white, beige, mustard, light blue, orange and black - available in all colours.</p>
-      <p class="price">Price 22k (from post)</p>
+      <p>Lightweight mesh net with sparkle stripes, medium sizes. Pictured in white, beige, mustard, light blue, orange and black.</p>
+      <span class="pricepill">22k</span><br>
       <a href="https://www.instagram.com/p/Dhd1Wp_n4dU/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
   </section>
+  <p class="allcols">Every style comes in all colours - pick yours in the form</p>
 
   <form id="order" onsubmit="event.preventDefault(); document.getElementById('thanks').hidden = false;">
-    <h2>Place an order</h2>
-    <p class="hint">Choose a style (prices are as listed in our posts) - the total and 50% deposit update below. On the live site you check out and pay online first; your order is recorded and confirmed only once payment clears. Need help choosing a colour or size? Use the chat option - we can still be messaged any time on WhatsApp.</p>
+    <h2>Place your order</h2>
+    <p class="hint">Choose a style (prices as listed in our posts) - the total and 50% deposit update below. On the live site you check out and pay online first; your order is recorded and confirmed only once payment clears. Need help choosing a colour or size? Message us on WhatsApp any time.</p>
 
     <div class="row">
       <div class="field">
@@ -176,14 +202,14 @@
     </div>
 
     <button type="submit">Pay deposit online to lock in my order</button>
-    <p id="thanks" hidden style="font-family: Arial, sans-serif; margin-top: 14px;">Concept only: on the live site, payment completes here first - your order is then recorded and confirmed (with a WhatsApp message and order summary). Questions any time? Message her on WhatsApp, no form needed.</p>
+    <p id="thanks" hidden style="font-family: 'Poppins', Arial, sans-serif; margin-top: 14px;">Concept only: on the live site, payment completes here first - your order is then recorded and confirmed (with a WhatsApp message and order summary). Questions any time? Message her on WhatsApp, no form needed.</p>
   </form>
 
   <section class="steps">
-    <div class="step"><b>1. Customer sends the form</b>Style, colour, size, pickup/delivery and date arrive in one structured message - no lost chat threads.</div>
-    <div class="step"><b>2. Pay online first</b>Customer checks out and pays the deposit (or full amount) online - the order is only recorded and confirmed once payment clears.</div>
-    <div class="step"><b>3. Confirmation + chat stays open</b>Order summary lands on WhatsApp with style, colour and balance due. Customers can still message any time for help.</div>
-    <div class="step"><b>4. Nothing gets lost</b>Every order logs to a simple sheet: name, style, colour, size, pickup/delivery, payment status.</div>
+    <div class="step s1"><b>1. Send the form</b>Style, colour, size, pickup/delivery and date arrive in one structured message - no lost chat threads.</div>
+    <div class="step s2"><b>2. Pay online first</b>Check out and pay the deposit (or full amount) online - the order is only recorded and confirmed once payment clears.</div>
+    <div class="step s3"><b>3. Confirmed + chat open</b>Order summary lands on WhatsApp with style, colour and balance due. Message any time for help.</div>
+    <div class="step s4"><b>4. Nothing gets lost</b>Every order logs to a simple sheet: name, style, colour, size, pickup/delivery, payment status.</div>
   </section>
 
   <footer>Concept prepared by Builtbymk - builtbymk.vercel.app - live demos at mksandbox.vercel.app</footer>

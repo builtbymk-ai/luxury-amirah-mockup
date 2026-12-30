@@ -22,7 +22,10 @@
   .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
   h1 { font-family: 'Fredoka', 'Poppins', sans-serif; font-size: 54px; line-height: .95; margin: 6px 0 6px; font-weight: 700; color: #fff; text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 rgba(34,17,51,.25); letter-spacing: .5px; }
   .sub { font-size: 16px; font-weight: 600; color: #fff; margin: 0; text-shadow: 1px 1px 0 rgba(34,17,51,.35); }
-  .sticker { background: var(--sun); border: 3px solid var(--ink); border-radius: 999px; padding: 10px 18px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 16px; transform: rotate(4deg); box-shadow: 4px 4px 0 var(--ink); margin-top: 14px; }
+  .sticker { background: var(--sun); border: 3px solid var(--ink); border-radius: 999px; padding: 10px 18px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 16px; transform: rotate(4deg); box-shadow: 4px 4px 0 var(--ink); margin-top: 14px; animation: bob 1.6s ease-in-out infinite; cursor: default; }
+  .sticker:hover { animation-play-state: paused; background: var(--pink); color: #fff; }
+  @keyframes bob { 0%,100% { transform: rotate(4deg) translateY(0) scale(1); } 50% { transform: rotate(4deg) translateY(-10px) scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } .ctrack { transition: none; } }
   .sticker span { color: var(--pink); }
   .hero { background: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 30px 26px; margin: 24px 0 8px; box-shadow: 8px 8px 0 var(--ink); }
   .hero h2 { font-family: 'Fredoka', sans-serif; font-size: 38px; line-height: 1.08; margin: 0 0 10px; font-weight: 700; }
@@ -32,7 +35,12 @@
   .card { background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 16px; box-shadow: 7px 7px 0 var(--ink); position: relative; }
   .card.c1 { border-top: 12px solid var(--pink); } .card.c2 { border-top: 12px solid var(--violet); }
   .card.c3 { border-top: 12px solid var(--teal); } .card.c4 { border-top: 12px solid var(--coral); }
-  .card img { width: 100%; height: 280px; object-fit: cover; border-radius: 14px; border: 2px solid var(--ink); display: block; margin-bottom: 12px; }
+  .carousel { position: relative; overflow: hidden; border-radius: 14px; border: 2px solid var(--ink); margin-bottom: 12px; background: #f3e8ff; }
+  .ctrack { display: flex; transition: transform .65s ease; }
+  .ctrack img { width: 100%; height: 280px; object-fit: cover; flex: 0 0 100%; display: block; }
+  .dots { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid var(--ink); margin: 0 3px; }
+  .dot.on { background: var(--pink); }
   .card h3 { font-family: 'Fredoka', sans-serif; font-size: 26px; margin: 0 0 6px; font-weight: 700; }
   .card p { font-size: 14px; line-height: 1.55; margin: 0; color: #46335e; }
   .pricepill { display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 17px; color: #fff; background: var(--pink); border: 2.5px solid var(--ink); border-radius: 999px; padding: 5px 16px; transform: rotate(-2deg); margin: 10px 0 8px; box-shadow: 3px 3px 0 var(--ink); }
@@ -79,32 +87,76 @@
 
   <section class="grid">
     <article class="card c1">
-      <img src="Mockup-Veil-ElKashka.jpg" alt="EL-KASHKA veils folded in many colours">
-      <h3>EL-KASHKA</h3>
-      <p>New design arrival with embroidered lace edge. Pictured in white, black, navy, sky blue, royal blue, teal, gold, yellow, pink, lavender, mauve and wine.</p>
-      <span class="pricepill">23k</span><br>
-      <a href="https://www.instagram.com/p/DhhsRWnDi_1/" target="_blank" rel="noopener">See on Instagram</a>
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-Dior1.jpg" alt="Dior luxury veil in gold-brown with sparkle dots on a mannequin">
+        <img src="Mockup-Veil-Dior2.jpg" alt="Dior luxury veil variant photo 2">
+        <img src="Mockup-Veil-Dior3.jpg" alt="Dior luxury veil variant photo 3">
+        <img src="Mockup-Veil-Dior1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+      <h3>DIOR LUXURY Veil</h3>
+      <p>New arrival sheer veil with all-over gold sparkle dots, medium size. Available in all colours.</p>
+      <span class="pricepill">22k</span><br>
+      <a href="https://www.instagram.com/amirahahmaerd/" target="_blank" rel="noopener">See more on Instagram</a>
     </article>
     <article class="card c2">
-      <img src="Mockup-Veil-Metallic.jpg" alt="Metallic veil in silver on a mannequin">
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-Metallic1.jpg" alt="Metallic veil in silver on a mannequin">
+        <img src="Mockup-Veil-Metallic2.jpg" alt="Metallic veil variant photo 2">
+        <img src="Mockup-Veil-Metallic3.jpg" alt="Metallic veil variant photo 3">
+        <img src="Mockup-Veil-Metallic1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
       <h3>Metallic Veil</h3>
       <p>Shimmering metallic finish with crystal-style detailing, medium size.</p>
       <span class="pricepill">22k</span><br>
       <a href="https://www.instagram.com/p/Dhhrz2mjrjs/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
     <article class="card c3">
-      <img src="Mockup-Veil-LuxuryNet.jpg" alt="Luxury net veil in green with floral embroidery on a mannequin">
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-LuxuryNet1.jpg" alt="Luxury net veil in green with floral embroidery on a mannequin">
+        <img src="Mockup-Veil-LuxuryNet2.jpg" alt="Luxury net veil variant photo 2">
+        <img src="Mockup-Veil-LuxuryNet3.jpg" alt="Luxury net veil variant photo 3">
+        <img src="Mockup-Veil-LuxuryNet1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
       <h3>Luxury Net Veil</h3>
       <p>Big-size net veil with all-over floral embroidery, pictured in green.</p>
       <span class="pricepill">35k</span><br>
       <a href="https://www.instagram.com/p/DhhorOmG-0v/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
     <article class="card c4">
-      <img src="Mockup-Veil-MeshNet.jpg" alt="Mesh net veils folded in white, beige, mustard, light blue, orange and black">
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-MeshNet1.jpg" alt="Mesh net veils folded in white, beige, mustard, light blue, orange and black">
+        <img src="Mockup-Veil-MeshNet2.jpg" alt="Mesh net veils variant photo 2">
+        <img src="Mockup-Veil-MeshNet3.jpg" alt="Mesh net veils variant photo 3">
+        <img src="Mockup-Veil-MeshNet1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
       <h3>Mesh Net Veils</h3>
       <p>Lightweight mesh net with sparkle stripes, medium sizes. Pictured in white, beige, mustard, light blue, orange and black.</p>
       <span class="pricepill">22k</span><br>
       <a href="https://www.instagram.com/p/Dhd1Wp_n4dU/" target="_blank" rel="noopener">See on Instagram</a>
+    </article>
+    <article class="card c1">
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-Beaded1.jpg" alt="Luxury beaded net veil in pink with beadwork and sequins on a mannequin">
+        <img src="Mockup-Veil-Beaded2.jpg" alt="Luxury beaded net veil variant photo 2">
+        <img src="Mockup-Veil-Beaded3.jpg" alt="Luxury beaded net veil variant photo 3">
+        <img src="Mockup-Veil-Beaded1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+      <h3>Luxury Beaded Net Veils</h3>
+      <p>Heavily beaded net veil with sequin sparkle, medium sizes. Available in all colours.</p>
+      <span class="pricepill">35k</span><br>
+      <a href="https://www.instagram.com/p/DhYquUMHy62/" target="_blank" rel="noopener">See on Instagram</a>
+    </article>
+    <article class="card c2">
+      <div class="carousel" data-carousel><div class="ctrack">
+        <img src="Mockup-Veil-Fashion1.jpg" alt="Luxury fashion veil in mint green with green embroidered motifs on a mannequin">
+        <img src="Mockup-Veil-Fashion2.jpg" alt="Luxury fashion veil variant photo 2">
+        <img src="Mockup-Veil-Fashion3.jpg" alt="Luxury fashion veil variant photo 3">
+        <img src="Mockup-Veil-Fashion1.jpg" alt="" aria-hidden="true">
+      </div><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+      <h3>Luxury Fashion 10'D Veil</h3>
+      <p>Big-size fashion veil with bold embroidered motifs, pictured in mint green. Available in all colours.</p>
+      <span class="pricepill">85k</span><br>
+      <a href="https://www.instagram.com/p/DhYni4TH4s4/" target="_blank" rel="noopener">See on Instagram</a>
     </article>
   </section>
   <p class="allcols">Every style comes in all colours - pick yours in the form</p>
@@ -129,10 +181,12 @@
         <label for="style">Veil style</label>
         <select id="style">
           <option value="0">Choose a style...</option>
-          <option value="23000" selected>EL-KASHKA - 23k</option>
+          <option value="22000" selected>DIOR LUXURY Veil (Medium) - 22k</option>
           <option value="22000">Metallic Veil (Medium) - 22k</option>
           <option value="35000">Luxury Net Veil (Big) - 35k</option>
           <option value="22000">Mesh Net Veils (Medium) - 22k</option>
+          <option value="35000">Luxury Beaded Net Veils (Medium) - 35k</option>
+          <option value="85000">Luxury Fashion 10'D Veil (Big) - 85k</option>
           <option value="0">Another style - price to confirm in chat</option>
         </select>
       </div>
@@ -194,7 +248,7 @@
       </select>
     </div>
 
-    <div class="totalbox" id="totalbox">Estimated total: <b>23k</b> &nbsp;·&nbsp; 50% deposit to lock in: <b>11.5k</b></div>
+    <div class="totalbox" id="totalbox">Estimated total: <b>22k</b> &nbsp;·&nbsp; 50% deposit to lock in: <b>11k</b></div>
 
     <div class="field">
       <label for="details">Delivery address (if delivery), occasion, questions</label>
@@ -215,6 +269,32 @@
   <footer>Concept prepared by Builtbymk - builtbymk.vercel.app - live demos at mksandbox.vercel.app</footer>
 </div>
 <script>
+  // Auto-scrolling product carousels (3 variants + seamless clone loop, pause on hover/touch)
+  document.querySelectorAll('[data-carousel]').forEach(function (el) {
+    var track = el.querySelector('.ctrack');
+    var dots = el.querySelectorAll('.dot');
+    var count = track.children.length - 1; // last slide is a clone of the first
+    var idx = 0, timer = null;
+    function show(i) {
+      track.style.transform = 'translateX(-' + (i * 100) + '%)';
+      dots.forEach(function (d, di) { d.classList.toggle('on', di === (i % count)); });
+    }
+    function next() { idx++; show(idx); }
+    function start() { if (!timer) timer = setInterval(next, 2600); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    track.addEventListener('transitionend', function () {
+      if (idx === count) {
+        track.style.transition = 'none';
+        idx = 0; show(0);
+        requestAnimationFrame(function () { track.style.transition = ''; });
+      }
+    });
+    el.addEventListener('mouseenter', stop);
+    el.addEventListener('mouseleave', start);
+    el.addEventListener('touchstart', stop, { passive: true });
+    el.addEventListener('touchend', start, { passive: true });
+    start();
+  });
   function fmt(n) {
     if (n >= 1000) { var k = n / 1000; return (Number.isInteger(k) ? k : k.toFixed(1)) + 'k'; }
     return '' + n;
